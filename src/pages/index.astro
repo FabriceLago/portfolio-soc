@@ -1,16 +1,21 @@
 ---
+import Base from '../layouts/Base.astro';
+
+const nom = 'Fabrice LAGO';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  titre={`${nom} · Analyste SOC en formation`}
+  description={`Portfolio de ${nom}, en formation pour devenir analyste SOC.`}
+>
+  <header class="en-tete">
+    <div class="contenu">
+      <h1>{nom}</h1>
+      <p class="accroche">&gt; en formation analyste SOC_</p>
+      <div class="boutons">
+        <a class="bouton bouton-principal" href="#contact">Me recruter</a>
+        <a class="bouton bouton-secondaire" href="#travailler">Travailler avec moi</a>
+      </div>
+    </div>
+  </header>
+</Base>
