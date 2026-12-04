@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const enquetes = await getCollection('enquetes');
+  return enquetes.map((enquete) => ({
+    params: { id: enquete.id },
+    props: { enquete },
+  }));
+}
+
+const { enquete } = Astro.props;
+const { Content } = await render(enquete);
+const date = enquete.data.date.toLocaleDateString('fr-CH', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<Base titre={enquete.data.titre} description={enquete.data.resume}>
+  <main class="contenu">
+    <p><a href="/#enquetes">← Retour aux enquêtes</a></p>
+    <h1>{enquete.data.titre}</h1>
+    <p class="meta">
+      {enquete.data.plateforme} · {date} · Outils : {enquete.data.outils.join(', ')}
+    </p>
+    {enquete.data.technique && (
+      <span class="badge">MITRE ATT&CK {enquete.data.technique}</span>
+    )}
+    <article>
+      <Content />
+    </article>
+  </main>
+</Base>

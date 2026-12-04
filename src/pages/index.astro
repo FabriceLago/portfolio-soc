@@ -1,7 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 
 const nom = 'Fabrice LAGO';
+
+const enquetes = (await getCollection('enquetes')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('fr-CH', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <Base
@@ -18,4 +26,20 @@ const nom = 'Fabrice LAGO';
       </div>
     </div>
   </header>
+
+  <main class="contenu">
+    <section id="enquetes">
+      <h2>Mes enquêtes</h2>
+      {enquetes.map((enquete) => (
+        <a class="carte" href={`/enquetes/${enquete.id}/`}>
+          <h3>{enquete.data.titre}</h3>
+          <p class="meta">
+            {enquete.data.plateforme} · {formatDate(enquete.data.date)} · {enquete.data.competence}
+          </p>
+          <p>{enquete.data.resume}</p>
+          {enquete.data.technique && <span class="badge">{enquete.data.technique}</span>}
+        </a>
+      ))}
+    </section>
+  </main>
 </Base>
