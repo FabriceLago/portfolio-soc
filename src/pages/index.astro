@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 
 const nom = 'Fabrice LAGO';
+const email = 'fabricelago153@icloud.com';
+const github = 'https://github.com/FabriceLago';
+const boutiqueSure = 'https://boutiquesafe.vercel.app';
 
 const enquetes = (await getCollection('enquetes')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -40,6 +43,32 @@ const formatDate = (date: Date) =>
           {enquete.data.technique && <span class="badge">{enquete.data.technique}</span>}
         </a>
       ))}
+    </section>
+
+    <section id="projets">
+      <h2>Mes projets</h2>
+      <div class="carte">
+        <h3>BoutiqueSûre</h3>
+        <p class="meta">Next.js · Supabase</p>
+        <p>Un service qui vérifie la sécurité des boutiques en ligne et explique les problèmes trouvés.</p>
+      </div>
+    </section>
+
+    <section id="travailler">
+      <h2>Travailler avec moi</h2>
+      <p>
+        Vous avez une petite boutique en ligne ? Je vérifie sa sécurité et je vous explique, en mots
+        simples, ce qu'il faut corriger.
+      </p>
+      <p><a href={boutiqueSure}>Découvrir BoutiqueSûre</a></p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><a href={github}>GitHub</a></li>
+      </ul>
     </section>
   </main>
 </Base>
